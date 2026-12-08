@@ -24,6 +24,30 @@
           "value": "本题考察循环完美差集的差值覆盖性质与最大间隙切割，是否足以保证在保持带标签差值次序的实数顺序室中，尺长的最小值仅由原尺达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest prime power is 2. The cut is maximal among all cyclic gaps, including the gap from the last translated residue to zero. A length tie is explicitly covered by the weak inequality.",
+        "correspondence": {
+          "conclusion": "The normalized ruler has distinct distances, belongs to its real chamber, and equals every feasible point whose length is at most its own.",
+          "correspondence": "Translate the first point after the cut to zero. Increasing representatives identify x, the omitted cyclic gap equals N minus the last mark, and finite relabelling identifies the reference ordinates. Consecutive mark differences identify the chamber with the interval-sum chamber of §2.",
+          "definitions": "The input is an enumerated Singer perfect difference set in ZMod (m² + m + 1). The cut is the sorted cyclic set translated to put its first mark at zero. Positive pairwise distances and their order comparisons satisfy the unit bounds of Definition 1 and §2.",
+          "hypotheses": "m is any prime power, t is any unit, and the cut gap G is positive with every retained gap at most G. The residue equation includes a free translation and a label permutation.",
+          "reviewer": "site-review-oPHRyI4a_X_vYartkeRyE7MTLG-NKrdXah560L3XWOo",
+          "scope": "All prime powers, unit multipliers and largest-gap cuts of the Singer construction. The perfect difference hypothesis also covers cyclic perfect difference sets with the same parameters. Different cuts, the Bose and Ruzsa families and global optimum questions have their own scopes.",
+          "source_statement": "Esther Notik, Golomb rulers with real marks: the real and integer optima agree up to ten marks, arXiv:2611.22656v1. Definition in §7, printed p. 6, and Conjecture in §7, printed and PDF p. 7. Restated in §10, p. 8. https://arxiv.org/pdf/2611.22656v1#page=7"
+        },
+        "dependencies": "Notik v1 Definition 1, §2 and §7, together with Singer 1938 for construction and the later general Lean proof. https://github.com/the-omega-institute/trureturing/blob/6a8f937d37846efcc7c664305f7b5038f5239c57/D5/S3/Geometry/FiniteGeometry/NotikSingerChamber.lean#L144-L165",
+        "domains": "Natural order m, natural marks x in [0,N), residues in ZMod N, and real competitors indexed by Fin (m + 1).",
+        "evidence": {
+          "audit_sha256": "6475e6b94e713c82087646aebc91a9cbb87e5feb7c176bf834f87d420c3a0f0b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09c6021b4814ad119c5d36e668e44958fcf473d8f500f8a3ab5dabe0ba522aba"
+        },
+        "nonvacuity": "Singer’s construction gives m + 1 residues for every prime power. A largest gap exists in the finite cycle. At order 2, {0,1,3} modulo 7 supplies a concrete instance. The reference ruler is itself feasible.",
+        "preparer": "site-publication-d1dcbe841836ea92ce13f1d2a19055c594039181",
+        "reviewer": "site-review-oPHRyI4a_X_vYartkeRyE7MTLG-NKrdXah560L3XWOo",
+        "source_sha256": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c",
+        "target_digest": "033ae570ea176c0b07d8b496800c0c0d22a94ba75faf499946f6a78f3a485b0b"
+      },
       "source": {
         "authors": [
           "Esther Notik"
@@ -34,7 +58,7 @@
         "revision": "d1dcbe841836ea92ce13f1d2a19055c594039181",
         "sha256": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "033ae570ea176c0b07d8b496800c0c0d22a94ba75faf499946f6a78f3a485b0b"
     }
   }
