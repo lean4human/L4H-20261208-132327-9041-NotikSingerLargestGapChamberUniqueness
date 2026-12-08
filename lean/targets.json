@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-132327-9041-NotikSingerLargestGapChamberUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m$ be a prime power and $N=m^2+m+1$. Take a Singer perfect difference set $D\\subseteq\\mathbb{Z}/N\\mathbb{Z}$ with $m+1$ elements and any multiplier $t$ with $\\gcd(t,N)=1$. Cut the circle at any largest gap between consecutive residues of $tD$ in cyclic order, including the wraparound gap in the comparison. Starting just after the cut, read the marks in increasing cyclic order and translate the first mark to zero. Write $0=x_0<\\cdots<x_m$ for the resulting integer ruler.\n\nFor each label $p=(i,j)$ with $0\\le i<j\\le m$, write $d_x(p)=x_j-x_i$ and $d_y(p)=y_j-y_i$. The positive distances $d_x(p)$ are pairwise distinct. The chamber of $x$ consists of the real mark sequences $0=y_0<\\cdots<y_m$ satisfying, for all labels $p,r$,\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\nIs every such $x$ the unique shortest point of its chamber? Equivalently, does $x$ belong to its chamber, and must every point $y$ of that chamber with $y_m\\le x_m$ satisfy $y_i=x_i$ for all $i$?",
+          "title": "Notik’s conjecture on unique chamber minima for largest-gap Singer rulers",
+          "value": "The conjecture asks whether cyclic difference coverage and a largest-gap cut force a unique optimum of the real length objective under the labelled difference order."
+        },
+        "zh": {
+          "statement": "设 $m$ 为素数幂，$N=m^2+m+1$。取有 $m+1$ 个元素的 Singer 完美差集 $D\\subseteq\\mathbb{Z}/N\\mathbb{Z}$，以及任一满足 $\\gcd(t,N)=1$ 的乘子 $t$。按循环次序比较 $tD$ 中相邻剩余类之间的间隙，其中包括首尾相接的间隙，并任选一个最大间隙切开。从切口后的第一个刻度起沿循环正向读出各刻度，平移使首个刻度为零，记所得整数尺为 $0=x_0<\\cdots<x_m$。\n\n对每个满足 $0\\le i<j\\le m$ 的标签 $p=(i,j)$，记 $d_x(p)=x_j-x_i$ 和 $d_y(p)=y_j-y_i$。各正差值 $d_x(p)$ 两两不同。$x$ 的顺序室由实数刻度列 $0=y_0<\\cdots<y_m$ 构成，要求对任意标签 $p,r$ 都有\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\n每个这样的 $x$ 是否都是其顺序室中唯一的最短点？等价地，$x$ 是否属于其顺序室，且室中每个满足 $y_m\\le x_m$ 的点 $y$ 是否对所有 $i$ 都有 $y_i=x_i$？",
+          "title": "Notik 关于最大间隙切割的 Singer 尺在其顺序室中唯一最短的猜想",
+          "value": "本题考察循环完美差集的差值覆盖性质与最大间隙切割，是否足以保证在保持带标签差值次序的实数顺序室中，尺长的最小值仅由原尺达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Esther Notik"
+        ],
+        "locator": "arXiv:2611.22656v1, §7, printed p. 7, paragraph headed Conjecture.",
+        "path": "README.md",
+        "prior_credit": "James Singer supplied the cyclic perfect difference sets in 1938. Esther Notik posed the largest-gap chamber conjecture in 2026 and reported exact certificates for 24,450 distinct rulers of prime-power order at most 103. TrureTuring (The Omega Institute) proves the general largest-gap theorem as NotikSingerChamber.result at 6a8f937d37846efcc7c664305f7b5038f5239c57. The frozen Lean target uses the cyclic perfect difference property of the Singer construction. The solution checks its preservation under relabelling, scaling by a unit and translation, then applies the pinned result.",
+        "revision": "d1dcbe841836ea92ce13f1d2a19055c594039181",
+        "sha256": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c"
+      },
+      "state": "preparing",
+      "target_digest": "033ae570ea176c0b07d8b496800c0c0d22a94ba75faf499946f6a78f3a485b0b"
+    }
+  }
 }
