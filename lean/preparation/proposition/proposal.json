@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a prime power and $N=m^2+m+1$. Take a Singer perfect difference set $D\\subseteq\\mathbb{Z}/N\\mathbb{Z}$ with $m+1$ elements and any multiplier $t$ with $\\gcd(t,N)=1$.",
+      "id": "prime-power-and-cyclic-data",
+      "lean_fragment": "∀ m : ℕ, IsPrimePow m →\n    let N := m ^ 2 + m + 1\n    ∀ (D : Fin (m + 1) → ZMod N), NotikSingerPerfectDifference D →\n      ∀ (t : (ZMod N)ˣ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a perfect difference set has exactly one ordered representation $b-a$ of each nonzero residue, with $a,b\\in D$ and $a\\ne b$.",
+      "id": "unique-ordered-differences",
+      "lean_fragment": "∀ r : ZMod N, r ≠ 0 →\n    ∃! p : Fin (m + 1) × Fin (m + 1), p.1 ≠ p.2 ∧ D p.2 - D p.1 = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the omitted gap has size $G$, then $x_m+G=N$ and $x_{i+1}-x_i\\le G$ for each $0\\le i<m$.",
+      "id": "largest-cyclic-gap-cut",
+      "lean_fragment": "x 0 = 0 ∧ StrictMono x ∧ 0 < G ∧ x (Fin.last m) + G = N ∧\n    (∀ i : Fin m, x i.succ - x i.castSucc ≤ G) ∧\n    ∀ i : Fin (m + 1), (x i : ZMod N) = (t : ZMod N) * D (e i) - a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chamber of $x$ consists of the real mark sequences $0=y_0<\\cdots<y_m$ satisfying, for all labels $p,r$,",
+      "id": "normalized-real-chamber",
+      "lean_fragment": "y 0 = 0 ∧\n    (∀ i j : Fin (m + 1), i < j → 1 ≤ y j - y i) ∧\n    (∀ i j k l : Fin (m + 1), i < j → k < l → x j - x i < x l - x k →\n      (y j - y i) + 1 ≤ y l - y k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every such $x$ the unique shortest point of its chamber? Equivalently, does $x$ belong to its chamber, and must every point $y$ of that chamber with $y_m\\le x_m$ satisfy $y_i=x_i$ for all $i$?",
+      "id": "unique-shortest-point",
+      "lean_fragment": "(∀ i j k l : Fin (m + 1), i < j → k < l →\n          x j - x i = x l - x k → (i, j) = (k, l)) ∧\n        NotikSingerRealChamber x (fun i => (x i : ℝ)) ∧\n        ∀ y : Fin (m + 1) → ℝ, NotikSingerRealChamber x y →\n          y (Fin.last m) ≤ (x (Fin.last m) : ℝ) →\n          ∀ i : Fin (m + 1), y i = (x i : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1dcbe841836ea92ce13f1d2a19055c594039181",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the classical Singer input by its cyclic perfect difference property and tests every unit multiplier and largest-gap cut. It asserts that the resulting integer ruler is the unique minimum in its real chamber.",
+      "credit": "Esther Notik posed the conjecture in arXiv:2611.22656v1 on 17 November 2026 and certified the reported cases through order 103. James Singer introduced the cyclic difference set construction in 1938. TrureTuring at commit 6a8f937d37846efcc7c664305f7b5038f5239c57 supplied the later general proof.",
+      "motivation": "The order of the labelled distances defines a chamber of real 1-separated rulers. Notik asks whether the cyclic structure forces a unique length minimizer for every largest-gap Singer ruler.",
+      "statement": "Let $m$ be a prime power and $N=m^2+m+1$. Take a Singer perfect difference set $D\\subseteq\\mathbb{Z}/N\\mathbb{Z}$ with $m+1$ elements and any multiplier $t$ with $\\gcd(t,N)=1$. Cut the circle at any largest gap between consecutive residues of $tD$ in cyclic order, including the wraparound gap in the comparison. Starting just after the cut, read the marks in increasing cyclic order and translate the first mark to zero. Write $0=x_0<\\cdots<x_m$ for the resulting integer ruler.\n\nFor each label $p=(i,j)$ with $0\\le i<j\\le m$, write $d_x(p)=x_j-x_i$ and $d_y(p)=y_j-y_i$. The positive distances $d_x(p)$ are pairwise distinct. The chamber of $x$ consists of the real mark sequences $0=y_0<\\cdots<y_m$ satisfying, for all labels $p,r$,\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\nIs every such $x$ the unique shortest point of its chamber? Equivalently, does $x$ belong to its chamber, and must every point $y$ of that chamber with $y_m\\le x_m$ satisfy $y_i=x_i$ for all $i$?",
+      "title": "Notik’s conjecture on unique chamber minima for largest-gap Singer rulers"
+    },
+    "zh": {
+      "contribution": "冻结命题以循环完美差集性质刻画 Singer 构造的输入，遍历所有单位乘子和最大间隙切口，并要求所得整数尺在其对应实数顺序室内唯一最短。",
+      "credit": "Esther Notik 于 2026 年 11 月 17 日发表的 arXiv:2611.22656v1 提出猜想，并报告了阶数不超过 103 的精确证书。James Singer 于 1938 年给出循环差集构造。TrureTuring 在提交 6a8f937d37846efcc7c664305f7b5038f5239c57 中给出后续的一般证明。",
+      "motivation": "带标签差值的次序定义实数 1 分离尺的顺序室。Notik 询问，循环差集结构是否保证每把在最大间隙切出的 Singer 尺是室内唯一的最短点。",
+      "statement": "设 $m$ 为素数幂，$N=m^2+m+1$。取有 $m+1$ 个元素的 Singer 完美差集 $D\\subseteq\\mathbb{Z}/N\\mathbb{Z}$，以及任一满足 $\\gcd(t,N)=1$ 的乘子 $t$。按循环次序比较 $tD$ 中相邻剩余类之间的间隙，其中包括首尾相接的间隙，并任选一个最大间隙切开。从切口后的第一个刻度起沿循环正向读出各刻度，平移使首个刻度为零，记所得整数尺为 $0=x_0<\\cdots<x_m$。\n\n对每个满足 $0\\le i<j\\le m$ 的标签 $p=(i,j)$，记 $d_x(p)=x_j-x_i$ 和 $d_y(p)=y_j-y_i$。各正差值 $d_x(p)$ 两两不同。$x$ 的顺序室由实数刻度列 $0=y_0<\\cdots<y_m$ 构成，要求对任意标签 $p,r$ 都有\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\n每个这样的 $x$ 是否都是其顺序室中唯一的最短点？等价地，$x$ 是否属于其顺序室，且室中每个满足 $y_m\\le x_m$ 的点 $y$ 是否对所有 $i$ 都有 $y_i=x_i$？",
+      "title": "Notik 关于最大间隙切割的 Singer 尺在其顺序室中唯一最短的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-132327-9041-NotikSingerLargestGapChamberUniqueness",
+  "review_scope": {
+    "boundary_cases": "The smallest prime power is 2. The cut is maximal among all cyclic gaps, including the gap from the last translated residue to zero. A length tie is explicitly covered by the weak inequality.",
+    "correspondence": {
+      "conclusion": "The normalized ruler has distinct distances, belongs to its real chamber, and equals every feasible point whose length is at most its own.",
+      "correspondence": "Translate the first point after the cut to zero. Increasing representatives identify x, the omitted cyclic gap equals N minus the last mark, and finite relabelling identifies the reference ordinates. Consecutive mark differences identify the chamber with the interval-sum chamber of §2.",
+      "definitions": "The input is an enumerated Singer perfect difference set in ZMod (m² + m + 1). The cut is the sorted cyclic set translated to put its first mark at zero. Positive pairwise distances and their order comparisons satisfy the unit bounds of Definition 1 and §2.",
+      "hypotheses": "m is any prime power, t is any unit, and the cut gap G is positive with every retained gap at most G. The residue equation includes a free translation and a label permutation.",
+      "reviewer": "site-review-oPHRyI4a_X_vYartkeRyE7MTLG-NKrdXah560L3XWOo",
+      "scope": "All prime powers, unit multipliers and largest-gap cuts of the Singer construction. The perfect difference hypothesis also covers cyclic perfect difference sets with the same parameters. Different cuts, the Bose and Ruzsa families and global optimum questions have their own scopes.",
+      "source_statement": "Esther Notik, Golomb rulers with real marks: the real and integer optima agree up to ten marks, arXiv:2611.22656v1. Definition in §7, printed p. 6, and Conjecture in §7, printed and PDF p. 7. Restated in §10, p. 8. https://arxiv.org/pdf/2611.22656v1#page=7"
+    },
+    "dependencies": "Notik v1 Definition 1, §2 and §7, together with Singer 1938 for construction and the later general Lean proof. https://github.com/the-omega-institute/trureturing/blob/6a8f937d37846efcc7c664305f7b5038f5239c57/D5/S3/Geometry/FiniteGeometry/NotikSingerChamber.lean#L144-L165",
+    "domains": "Natural order m, natural marks x in [0,N), residues in ZMod N, and real competitors indexed by Fin (m + 1).",
+    "nonvacuity": "Singer’s construction gives m + 1 residues for every prime power. A largest gap exists in the finite cycle. At order 2, {0,1,3} modulo 7 supplies a concrete instance. The reference ruler is itself feasible.",
+    "preparer": "site-publication-d1dcbe841836ea92ce13f1d2a19055c594039181",
+    "reviewer": "site-review-oPHRyI4a_X_vYartkeRyE7MTLG-NKrdXah560L3XWOo",
+    "source_sha256": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c",
+    "target_digest": "033ae570ea176c0b07d8b496800c0c0d22a94ba75faf499946f6a78f3a485b0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esther Notik"
+    ],
+    "locator": "arXiv:2611.22656v1, §7, printed p. 7, paragraph headed Conjecture.",
+    "path": "README.md",
+    "prior_credit": "James Singer supplied the cyclic perfect difference sets in 1938. Esther Notik posed the largest-gap chamber conjecture in 2026 and reported exact certificates for 24,450 distinct rulers of prime-power order at most 103. TrureTuring (The Omega Institute) proves the general largest-gap theorem as NotikSingerChamber.result at 6a8f937d37846efcc7c664305f7b5038f5239c57. The frozen Lean target uses the cyclic perfect difference property of the Singer construction. The solution checks its preservation under relabelling, scaling by a unit and translation, then applies the pinned result.",
+    "revision": "d1dcbe841836ea92ce13f1d2a19055c594039181",
+    "sha256": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c"
+  },
+  "source_digest": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c",
+  "sources": {
+    "README.md": {
+      "sha256": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.IsPrimePow\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Order.Fin.Basic\n\n/-- Every nonzero residue is the difference of exactly one ordered pair of marks. -/\ndef NotikSingerPerfectDifference {m N : ℕ} (D : Fin (m + 1) → ZMod N) : Prop :=\n  ∀ r : ZMod N, r ≠ 0 →\n    ∃! p : Fin (m + 1) × Fin (m + 1), p.1 ≠ p.2 ∧ D p.2 - D p.1 = r\n\n/-- The chamber of real rulers with first mark zero and unit separation in the\norder of the labelled reference distances. -/\ndef NotikSingerRealChamber {m : ℕ} (x : Fin (m + 1) → ℕ) (y : Fin (m + 1) → ℝ) : Prop :=\n  y 0 = 0 ∧\n    (∀ i j : Fin (m + 1), i < j → 1 ≤ y j - y i) ∧\n    (∀ i j k l : Fin (m + 1), i < j → k < l → x j - x i < x l - x k →\n      (y j - y i) + 1 ≤ y l - y k)\n\n/-- The sorted marks x represent the unit multiple of D translated by minus a.\nThe positive omitted gap G is at least every retained gap. -/\ndef NotikSingerLargestGapCut {m N : ℕ} (D : Fin (m + 1) → ZMod N)\n    (t : (ZMod N)ˣ) (a : ZMod N) (e : Fin (m + 1) ≃ Fin (m + 1))\n    (x : Fin (m + 1) → ℕ) (G : ℕ) : Prop :=\n  x 0 = 0 ∧ StrictMono x ∧ 0 < G ∧ x (Fin.last m) + G = N ∧\n    (∀ i : Fin m, x i.succ - x i.castSucc ≤ G) ∧\n    ∀ i : Fin (m + 1), (x i : ZMod N) = (t : ZMod N) * D (e i) - a\n\n/-- Notik's conjecture for all prime powers, unit multipliers and largest-gap cuts. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, IsPrimePow m →\n    let N := m ^ 2 + m + 1\n    ∀ (D : Fin (m + 1) → ZMod N), NotikSingerPerfectDifference D →\n      ∀ (t : (ZMod N)ˣ) (a : ZMod N) (e : Fin (m + 1) ≃ Fin (m + 1))\n        (x : Fin (m + 1) → ℕ) (G : ℕ), NotikSingerLargestGapCut D t a e x G →\n        (∀ i j k l : Fin (m + 1), i < j → k < l →\n          x j - x i = x l - x k → (i, j) = (k, l)) ∧\n        NotikSingerRealChamber x (fun i => (x i : ℝ)) ∧\n        ∀ y : Fin (m + 1) → ℝ, NotikSingerRealChamber x y →\n          y (Fin.last m) ≤ (x (Fin.last m) : ℝ) →\n          ∀ i : Fin (m + 1), y i = (x i : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "033ae570ea176c0b07d8b496800c0c0d22a94ba75faf499946f6a78f3a485b0b"
+  },
+  "target_id": "proposition"
+}
