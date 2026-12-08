@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first order is m = 2, which gives modulus 7. Prime orders and higher prime powers are both included.",
+      "clause": "prime-power-and-cyclic-data",
+      "conclusion": "These parameters give exactly the cyclic data used by the cut in Notik’s conjecture.",
+      "definitions": "Fin (m + 1) labels the marks. ZMod N is the cyclic group of residues, and its units are precisely the classes coprime to N.",
+      "dependencies": "Notik §7, printed p. 6, gives the parameters and cite [16]. Singer’s 1938 paper gives the construction.",
+      "hypotheses": "IsPrimePow uses a positive exponent. The definition of N fixes the modulus uniformly.",
+      "nonvacuity": "Singer’s construction supplies D for every prime power. At m = 2, the set {0,1,3} modulo 7 is an example.",
+      "quantifiers": "Every prime power m, enumerated Singer perfect difference set D of order m, and unit multiplier t is allowed.",
+      "scope_and_credit": "Esther Notik posed the chamber conjecture in 2026. James Singer supplied the cyclic construction in 1938.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from the residue quantifier. The two labels in each representing pair are distinct.",
+      "clause": "unique-ordered-differences",
+      "conclusion": "This expresses the perfect difference property of the set in §7. Unit multiplication permutes the residues and translation cancels in every difference.",
+      "definitions": "The ordered pair (i,j) represents D(j) minus D(i). If two distinct labels had equal marks, taking their differences with a third label of different value would violate uniqueness.",
+      "dependencies": "Notik §7 on p. 6 and the pinned upstream CyclicPerfectDifference definition describe the same property in residue and integer-congruence notation.",
+      "hypotheses": "The modulus is at least 7, and existence for a nonzero residue gives two different values. Hence the labelled difference hypothesis itself implies injective enumeration.",
+      "nonvacuity": "For {0,1,3} modulo 7 the six ordered pairs give residues 1, 2, 3, 4, 5 and 6.",
+      "quantifiers": "Every nonzero residue is tested against ordered pairs of labelled marks.",
+      "scope_and_credit": "The target also admits every cyclic difference set with this property at Singer parameters, which covers every set from the Singer construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict comparison allows any maximizing cut. Original §6 Proposition 2 has modulus 133, length 132 and omitted gap 1, so it fails the maximality hypothesis.",
+      "clause": "largest-cyclic-gap-cut",
+      "conclusion": "Cutting at any maximal gap supplies such x, G, a and e. Conversely the constraints exhibit exactly a normalized largest-gap cut.",
+      "definitions": "The residue equation ties the sorted marks to tD. With the first mark zero, x(last) + G = N identifies G as the wraparound gap in those translated coordinates.",
+      "dependencies": "Notik §7, p. 6, defines Singer rulers by cutting at a largest gap. The p. 7 computation records other cuts separately.",
+      "hypotheses": "Strictly increasing natural marks and positive G ensure all x(i) lie in [0,N). The inequality on each adjacent gap asserts maximality of G.",
+      "nonvacuity": "Any finite set of cyclic gaps has one of maximum size. For {0,1,3} modulo 7 with t = 1, the gap from 3 to 0 is G = 4 and the retained gaps are 1 and 2.",
+      "quantifiers": "Every translation a, reindexing permutation e, normalized sequence x and candidate gap G is considered under the cut constraints.",
+      "scope_and_credit": "Esther Notik’s Section 7 conjecture applies to largest-gap cuts of the Singer construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit lower bound implies strict increase. Comparisons in both orientations follow by choosing which of the two distinct reference distances is smaller.",
+      "clause": "normalized-real-chamber",
+      "conclusion": "The inequalities fix precisely the labelled order and impose real unit separation. Passing between marks and gaps by differences and cumulative sums identifies the two descriptions.",
+      "definitions": "A labelled distance is y(j) minus y(i). In the paper’s gap coordinates it is the corresponding interval sum.",
+      "dependencies": "Notik Definition 1 on p. 1 and §2 on p. 2 define the real 1-separated chamber. The target chamber and the fixed upstream Chamber are definitionally equal.",
+      "hypotheses": "The reference x is strictly increasing, so natural subtraction encodes the intended integer distances. Distinctness is an explicit conjunct of the target.",
+      "nonvacuity": "The integer reference x is feasible as a real sequence because its positive and distinct integer distances have separation at least one.",
+      "quantifiers": "The first inequality covers all forward pairs. The order inequality covers all pairs of forward labels in their reference distance order.",
+      "scope_and_credit": "The comparison is within a real chamber with first mark fixed. The same paper’s questions on global minima quantify over all chambers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak length comparison covers equal-length competitors and rules out a strictly shorter point. The longest compared distance is the last mark.",
+      "clause": "unique-shortest-point",
+      "conclusion": "The target establishes distinct labelled reference distances, feasibility of x, and equality of every weakly shorter feasible point with x. This is the unique-minimum claim.",
+      "definitions": "With first mark zero the final mark equals length. Equality at each index identifies the entire normalized ruler.",
+      "dependencies": "Notik §7, p. 7, states the claim for all prime powers and §10, p. 8, restates it. Fixed TrureTuring result proves all target conjuncts after transport of the modular differences.",
+      "hypotheses": "Reference feasibility is explicit. The hypotheses retain the perfect difference property and the largest cut gap.",
+      "nonvacuity": "The reference real cast is a feasible point, so the minimum is attained. For m = 2 the example has consecutive gaps 1 and 2 and gives length 3.",
+      "quantifiers": "The conclusion ranges over every normalized real point y of the chamber whose length is at most the reference length, and over every mark index.",
+      "scope_and_credit": "Notik reported exact certificates for 24,450 distinct rulers through order 103. The fixed TrureTuring theorem supplies the later general proof. Bose and Ruzsa families are distinct §10 questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09c6021b4814ad119c5d36e668e44958fcf473d8f500f8a3ab5dabe0ba522aba",
+  "repository": "lean4human/L4H-20261208-132327-9041-NotikSingerLargestGapChamberUniqueness",
+  "reviewer_operation": "site-review-oPHRyI4a_X_vYartkeRyE7MTLG-NKrdXah560L3XWOo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 7 defines a Singer ruler by multiplying a perfect difference set by a unit and cutting at a largest gap. The p. 7 conjecture uses every prime power and every such ruler. The frozen text and Lean preserve those choices and preserve the real unit-separation conditions from Definition 1 and §2. Normalization at zero makes the length exactly the final mark, so feasibility plus pointwise equality for all weakly shorter feasible points is equivalent to the original unique shortest point. Perfect modular differences imply distinct ordinary positive distances because those distances are strictly below the modulus. The stronger general theorem covers the classical construction and is independent of the finite computational range in the original paper. The separate other-gap computations and the Bose, Ruzsa and global shortest ruler questions have been checked for scope.",
+  "source_digest": "1ba315a72620831a185d1cd2abc78141dfcba144851f5a82b2ef6fa7a97f579c",
+  "target_id": "proposition"
+}
